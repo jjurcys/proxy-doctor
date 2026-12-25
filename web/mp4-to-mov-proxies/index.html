@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match MP4 originals to MOV proxies in Premiere Pro</title><meta name="description" content="See how to pair MP4 camera clips with _Proxy.mov files in Premiere Pro, configure suffixes and spot duplicate names before a batch attachment.">
+<link rel="canonical" href="https://proxy-doctor.onrender.com/mp4-to-mov-proxies/"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:url" content="https://proxy-doctor.onrender.com/mp4-to-mov-proxies/"><meta property="og:site_name" content="Proxy Doctor">
+<meta property="og:title" content="Match MP4 originals to MOV proxies in Premiere Pro"><meta property="og:description" content="See how to pair MP4 camera clips with _Proxy.mov files in Premiere Pro, configure suffixes and spot duplicate names before a batch attachment.">
+<meta property="og:image" content="https://proxy-doctor.onrender.com/poster.png"><meta property="og:image:alt" content="Proxy Doctor matching source and proxy folders in a sample project">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Match MP4 originals to MOV proxies in Premiere Pro", "description": "See how to pair MP4 camera clips with _Proxy.mov files in Premiere Pro, configure suffixes and spot duplicate names before a batch attachment.", "url": "https://proxy-doctor.onrender.com/mp4-to-mov-proxies/", "author": {"@type": "Organization", "name": "Proxy Doctor", "url": "https://proxy-doctor.onrender.com/"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171b;color:#f5faf8;font:17px/1.55 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:0 6% 60px}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:20px}nav,footer{padding:24px 0;border-bottom:1px solid #334145}nav b{font-size:20px;letter-spacing:-.7px}i{font-style:normal;background:#81efd2;color:#10342d;padding:1px 7px;border-radius:7px;margin-right:8px}a{color:#81efd2;text-decoration:none}a:hover{text-decoration:underline}header{padding:80px 0 52px}small{color:#8ee7d0;font-size:12px;letter-spacing:1.9px;font-weight:650}h1,h2,h3{line-height:1.04;letter-spacing:-.05em;margin:19px 0}h1{font-size:clamp(44px,7vw,84px)}h2{font-size:clamp(32px,5vw,52px)}h3{font-size:30px}span{color:#81efd2}p,footer{color:#b4c2c7}p{max-width:620px}.cta{display:inline-block;background:#81efd2;color:#102926;padding:13px 22px;font-weight:700;border-radius:9px;margin:12px 18px 10px 0}video{display:block;width:100%;border-radius:16px;border:1px solid #3c5654}section{padding:55px 0;border-bottom:1px solid #334145}article{padding:28px;flex:1;background:#192429;border-radius:15px}.row{align-items:stretch}article+article{border:1px solid #498875}footer,.note{font-size:14px}summary{cursor:pointer;padding:12px 0}details{border-top:1px solid #334145}footer{border:0}@media(max-width:680px){header{padding:44px 0}.row,footer{display:block}article{margin-top:16px}nav{font-size:14px}}
+
+nav{flex-wrap:wrap;gap:12px}nav a:first-child{color:#f5faf8}.guide{max-width:920px}.guide h1{font-size:clamp(38px,6vw,68px)}.guide h2{font-size:clamp(26px,4vw,36px);margin-top:42px}
+.guide header{padding:42px 0 0}.guide p,.guide li{max-width:720px}.guide li{margin:10px 0;color:#d4dfdf}code{color:#94f2dc;overflow-wrap:anywhere}pre{padding:20px;background:#192429;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.guides a{display:block;border-top:1px solid #334145;padding:16px 0;font-weight:600}.guide footer{margin-top:44px}
+@media(max-width:480px){nav a{font-size:13px}nav b{font-size:17px}h1{font-size:39px}.guide h1{font-size:36px}}</style></head><body><main class="guide"><nav><a href="/"><b><i>+</i>Proxy Doctor</b></a><a href="/#guides">Guides</a><a href="/#plans">Free &amp; Pro ↓</a></nav><header><small>PREMIERE PRO GUIDE</small><h1>Match MP4 originals to MOV proxies in Premiere Pro</h1></header>
+<p>Start by comparing the filename before its extension. These two files belong together if they show the same take, even though their names end differently.</p>
+<pre><code>Original    Camera/A012_C003.MP4
+Proxy       Offline/A012_C003_Proxy.mov
+Match       A012_C003</code></pre>
+<h2>Why this pair matches</h2>
+<p>Proxy Doctor compares names without their final extensions. It then removes a configured suffix from the proxy name. In this example, removing <code>_Proxy</code> leaves <code>A012_C003</code> on both sides. The files on disk keep their original names.</p>
+<h2>Set up the suffix rule</h2>
+<ol><li>Scan a backup copy of the Premiere project. Add the folder containing the MOV files.</li>
+<li>Open <b>Matching rules</b>. Check that <code>_proxy</code> is listed. If your encoder writes <code>A012_C003-LowRes.mov</code>, add <code>-LowRes</code> to the comma-separated list.</li>
+<li>Look for an exact match and read both paths. If another camera used the same clip name, <a href="/duplicate-proxy-filenames/">check the folder mapping</a>.</li>
+<li>Run a dry run. Verify the footage, frame rate, duration and audio layout before attaching. Premiere cannot undo proxy attachment.</li></ol>
+<h2>What if the number differs?</h2>
+<p><code>A012_C003</code> and <code>A012_C008</code> are different clip numbers. Treat similar names as suggestions only. Check a slate or distinctive frame before choosing a file manually.</p>
+<p>If the first clip attaches and others do not, see <a href="/premiere-relink-others-automatically/">how to troubleshoot automatic relinking</a>.</p><a class="cta" href="/#plans">Try Proxy Doctor free →</a><footer><a href="/#guides">All guides</a><a href="/#demo">Watch the demo</a></footer></main></body></html>
