@@ -23,4 +23,4 @@ The development panel was tested in Premiere 27.0.1 on macOS with 1,000 generate
 
 Please include your operating system, Premiere version, approximate clip count, and anonymized naming examples. Issues are public. Keep projects, reports, license files and personal information private.
 
-Independent preview. [Pro early access](https://proxy-doctor.onrender.com/#plans) costs $19 USD once. Test the free panel first. Stay on the checkout page until the license downloads, then back up the JSON file and select Activate Pro. No payment is needed to test the free edition.
+Independent preview. [Pro early access](https://proxy-doctor.onrender.com/#plans) costs $19 USD once. Test the free panel first. Install version 0.4 or newer and copy your 20-character code from Activate Pro into Stripe before paying. Licenses are bound to one Adobe UXP user ID. Do not post your code. Stay on the checkout page until the license downloads, then back up the JSON file and select Activate Pro → Open license file. No payment is needed to test the free edition.
