@@ -1,0 +1,1 @@
+{"name":"proxy-doctor-delivery","private":true,"scripts":{"start":"node server.js","test":"node --test"},"engines":{"node":"22.x"},"dependencies":{"redis":"6.4.0","stripe":"23.4.0"}}
