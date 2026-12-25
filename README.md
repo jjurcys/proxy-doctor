@@ -1,0 +1,26 @@
+# Proxy Doctor for Adobe Premiere Pro
+
+Batch attach proxies when **Relink others automatically** misses clips. Match MP4 originals to MOV proxies, remove suffixes such as `_Proxy`, and distinguish duplicate filenames across shooting days and cameras.
+
+[Download the free preview](https://github.com/jjurcys/proxy-doctor/releases/latest/download/ProxyDoctor.ccx) · [Watch the 20-second walkthrough](web/demo.mp4) · [Report a problem](https://github.com/jjurcys/proxy-doctor/issues/new)
+
+![Proxy Doctor matching rules using sample paths](web/poster.png)
+
+## Test on a copy first
+
+1. Download the CCX. Double-click it and follow the Creative Cloud prompts. In Premiere open Window → UXP Plugins → Proxy Doctor.
+2. Save a separate project backup. Premiere cannot undo proxy attachment.
+3. Scan the project and add your proxy folders. For matching directory trees, expand Matching rules and select Fill common folder paths. Check the proposed roots.
+4. Review the paths and skip unwanted matches. Confirm duration, audio channels and playback compatibility separately. Matching uses paths only.
+5. Run a dry run. The free preview includes unlimited reports and up to 10 attachments per batch in project order. Filters do not limit the batch.
+6. Save the manifest and verify the resulting links. Restore links only handles previously linked clips. Reopen the backup to recover originally unlinked clips.
+
+## Test coverage
+
+The development panel was tested in Premiere 27.0.1 on macOS with 1,000 generated, silent clips across five camera folders and four days. With directory mapping, all 1,000 saved links matched the expected files. That run used an uncapped development build. The video shows a simulated walkthrough. Clean CCX installation, Windows and other Premiere versions remain unverified.
+
+## Feedback
+
+Please include your operating system, Premiere version, approximate clip count, and anonymized naming examples. Issues are public. Keep projects, reports, license files and personal information private.
+
+Independent preview. Pro sales are closed. No payment is needed to test the free edition.
