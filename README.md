@@ -12,7 +12,7 @@ Batch attach proxies when **Relink others automatically** misses clips. Match MP
 2. Save a separate project backup. Premiere cannot undo proxy attachment.
 3. Scan the project and add your proxy folders. For matching directory trees, expand Matching rules and select Fill common folder paths. Check the proposed roots.
 4. Review the paths and skip unwanted matches. Confirm duration, audio channels and playback compatibility separately. Matching uses paths only.
-5. Run a dry run. The free preview includes unlimited reports and up to 10 attachments per batch in project order. Filters do not limit the batch.
+5. Run a dry run. The free preview includes unlimited reports and 10 trial attachments total across projects on this installation, in project order. Each attempt uses one credit, including failed attempts. Filters do not limit the batch.
 6. Save the manifest and verify the resulting links. Restore links only handles previously linked clips. Reopen the backup to recover originally unlinked clips.
 
 ## Test coverage
