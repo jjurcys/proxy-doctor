@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 const {server,eligible}=require('./server'),{webhooks}=require('stripe')
 const link='plink_example',secret='local-test',id='cs_live_0123456789abcdef'
-const session={object:'checkout.session',id,livemode:true,payment_link:link,status:'complete',payment_status:'paid',mode:'payment',metadata:{sku:'proxydoctor.pro.v1'},amount_total:1900,currency:'usd'}
+const session={custom_fields:[{key:'pdaccount',text:{value:'ABCD1234567890123456'}}],object:'checkout.session',id,livemode:true,payment_link:link,status:'complete',payment_status:'paid',mode:'payment',metadata:{sku:'proxydoctor.pro.v1'},amount_total:1900,currency:'usd'}
 const event={type:'checkout.session.completed',livemode:true,data:{object:session}}
 test('refuse unpaid, wrong link, wrong SKU, wrong price and test sessions',()=>{
  for(const delta of [{payment_status:'unpaid'},{payment_link:'other'},{metadata:{}},{currency:'eur'},{amount_total:100},{livemode:false},{status:'open'}]){
@@ -24,4 +24,11 @@ test('signed callback, retry and private download',async t=>{
  const doc=await (await post('/claim',id)).json()
  assert(crypto.verify(null,Buffer.from(doc.payload),publicKey,Buffer.from(doc.signature,'hex')))
  assert(!JSON.stringify(doc).includes(id))
+ assert(doc.payload.startsWith('proxydoctor.pro.v2.abcd1234567890123456.'))
+})
+
+test('missing or malformed account never issues a license',()=>{
+ for(const custom_fields of [undefined,[],[{key:'pdaccount',text:{value:'bad'}}]]){
+  assert.throws(()=>require('./server').license(null,{...session,custom_fields}),/Missing account/)
+ }
 })

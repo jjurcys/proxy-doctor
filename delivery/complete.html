@@ -16,11 +16,16 @@ async function check(){
    const r=await fetch('/claim',{method:'POST',body:id})
    if(r.status===200){
     const doc=await r.json()
+    if(doc.error==='account'){
+     statusEl.textContent='Account code needs review'
+     info.textContent='Your payment was received. Do not pay again. Contact the seller to correct the account code.'
+     return
+    }
     if(!doc.signature||!doc.payload)throw Error()
     download.href=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}))
     download.hidden=false
     statusEl.textContent='Your Pro license is ready.'
-    info.textContent='Save the JSON file and keep a backup. In Proxy Doctor, choose Activate Pro and select the file. If the download didn’t start, use the button below.'
+    info.textContent='Save the JSON file and keep a backup. In Proxy Doctor, sign in with the same Adobe account, choose Activate Pro → Open license file and select the file. If the download didn’t start, use the button below.'
     download.click()
     return
    }

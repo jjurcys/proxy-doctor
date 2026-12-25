@@ -4,8 +4,14 @@ const {webhooks}=require('stripe')
 const html=fs.readFileSync(__dirname+'/complete.html')
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex')
 const session=/^cs_live_[a-zA-Z0-9]{12,200}$/
-function license(key,id){
- const payload='proxydoctor.pro.v1.'+digest(id)
+function accountCode(s){
+ const value=s.custom_fields?.find(f=>f.key==='pdaccount')?.text?.value
+ return typeof value==='string'&&/^[0-9a-f]{20}$/i.test(value)?value.toLowerCase():null
+}
+function license(key,s){
+ const account=accountCode(s)
+ if(!account)throw Error('Missing account code')
+ const payload='proxydoctor.pro.v2.'+account+'.'+digest(s.id)
  return {payload,signature:crypto.sign(null,Buffer.from(payload),key).toString('hex')}
 }
 function eligible(event,link){
@@ -39,7 +45,9 @@ function server({db,key,secret,link}){
     try{event=webhooks.constructEvent(raw,req.headers['stripe-signature'],secret)}catch{return send(400)}
     if(eligible(event,link)){
      const id=event.data.object.id
-     await db.set('pd:'+digest(id),JSON.stringify(license(key,id)),{EX:604800})
+     const s=event.data.object
+     const doc=accountCode(s)?license(key,s):{error:'account'}
+     await db.set('pd:'+digest(id),JSON.stringify(doc),{EX:604800})
     }
     return send(200)
    }
@@ -59,4 +67,4 @@ if(require.main===module){
  db.connect().catch(()=>process.exit(1))
  server({db,key,secret:env.STRIPE_WEBHOOK_SECRET,link:env.PAYMENT_LINK}).listen(Number(env.PORT||10000),'0.0.0.0')
 }
-module.exports={server,eligible}
+module.exports={server,eligible,license}
