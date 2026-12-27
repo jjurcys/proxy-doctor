@@ -6,6 +6,10 @@ Batch attach proxies when **Relink others automatically** misses clips. Match MP
 
 ![Proxy Doctor matching rules using sample paths](web/poster.png)
 
+## 20 clips, one filename
+
+How do you tell which Shot000.mp4 belongs to which proxy? [See the folder mapping case study](https://proxy-doctor.onrender.com/duplicate-proxy-filenames/?utm_source=github&utm_medium=organic&utm_campaign=field_guide), [download the five-page guide](web/field-guide/Proxy-Doctor.pdf) or [inspect the 1,000 verified paths](web/field-guide/results.csv).
+
 ## Test on a copy first
 
 1. Download the CCX. Double-click it and follow the Creative Cloud prompts. In Premiere open Window → UXP Plugins → Proxy Doctor.
